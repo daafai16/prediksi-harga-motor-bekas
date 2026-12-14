@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediksi Harga Motor Bekas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Tugas Besar Machine Learning</p>
+      <h1>Prediksi Harga Motor Bekas</h1>
+      <p class="sub">Estimasi harga jual berdasarkan karakteristik motor. Model: <strong>{{ model_name }}</strong>.</p>
+    </header>
+
+    <section class="grid">
+      <form id="form" class="card" novalidate>
+        <h2>Data Motor</h2>
+
+        <div class="row">
+          <label>Merek
+            <select name="brand" id="brand" required>
+              {% for b in brands %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+            </select>
+          </label>
+          <label id="type-label">Jenis / tipe motor
+            <select name="motor_type" id="motor_type" required></select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Tahun produksi
+            <input type="number" name="year" min="1980" max="{{ ref_year + 1 }}" placeholder="Contoh: 2018" required>
+          </label>
+          <label>Jarak tempuh (km)
+            <input type="number" name="km" min="0" placeholder="Contoh: 18500" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Jenis penjual
+            <select name="seller_type">
+              {% for s in seller_types %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Kepemilikan
+            <select name="owner">
+              {% for o in owners %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <label>Harga motor baru (Rp, opsional)
+          <input type="number" name="ex_showroom" min="0" placeholder="Kosongkan jika tidak tahu">
+        </label>
+
+        <button type="submit" id="btn">Prediksi Harga</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <aside class="card result">
+        <p class="label">Estimasi Harga</p>
+        <p id="idr" class="price">Rp XX.XXX.XXX</p>
+        
+        <p class="note">Hasil muncul setelah prediksi dijalankan. Ini acuan awal, bukan harga transaksi pasti.</p>
+        {% if metrics %}
+        <dl class="metrics">
+          <div><dt>MAE</dt><dd>{{ '{:,.0f}'.format(metrics.get('Test MAE', 0)) }}</dd></div>
+          <div><dt>RMSE</dt><dd>{{ '{:,.0f}'.format(metrics.get('Test RMSE', 0)) }}</dd></div>
+          <div><dt>R²</dt><dd>{{ '%.3f'|format(metrics.get('Test R2', 0)) }}</dd></div>
+        </dl>
+        <p class="note small">Metrik pada data uji (dalam Rupiah).</p>
+        {% endif %}
+      </aside>
+    </section>
+  </main>
+  <script>window.MODELS_BY_BRAND = {{ models_by_brand | tojson }};</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
