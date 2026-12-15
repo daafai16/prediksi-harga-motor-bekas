@@ -1,7 +1,9 @@
 # Prediksi Harga Jual Motor Bekas
 
 Dafa Ariel Nurliansyah
+
 202343501500
+
 R7S
 Aplikasi web untuk memperkirakan harga jual motor bekas. Model dilatih di Google Colab
 (dataset Kaggle *Motorcycle Dataset* oleh Nehal Birla) dan disimpan sebagai `model/model_harga_motor.pth`.
